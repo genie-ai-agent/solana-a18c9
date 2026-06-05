@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLANA — A History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header class="hero">
+    <div class="hero-top">
+      <span class="tag tag-purple">L1 BLOCKCHAIN</span>
+      <span class="tag tag-mint">EST. 2017</span>
+    </div>
+    <h1 class="title">
+      <span class="word">SO</span><span class="word grad">LA</span><span class="word">NA</span>
+    </h1>
+    <p class="sub">A high-throughput proof-of-history chain that crashed, rebuilt, and came back. Here's how it got here, plus the price right now.</p>
+  </header>
+
+  <section class="price-card" id="priceCard" aria-live="polite">
+    <div class="price-head">
+      <span class="ticker">SOL / USD</span>
+      <span class="live-dot"><span></span>LIVE</span>
+    </div>
+    <div class="price-row">
+      <div class="price-main" id="priceMain">$—</div>
+      <div class="price-delta" id="priceDelta">—</div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-label">Market Cap</div>
+        <div class="stat-val" id="statMcap">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">24h Volume</div>
+        <div class="stat-val" id="statVol">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">All-Time High</div>
+        <div class="stat-val" id="statAth">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Circulating</div>
+        <div class="stat-val" id="statSupply">—</div>
+      </div>
+    </div>
+    <div class="price-foot">
+      <span id="priceUpdated">fetching…</span>
+      <span class="src">data: coingecko</span>
+    </div>
+  </section>
+
+  <section class="facts">
+    <h2 class="section-title">FAST FACTS</h2>
+    <div class="facts-grid">
+      <div class="fact fact-yellow">
+        <div class="fact-num">~65k</div>
+        <div class="fact-text">Theoretical max TPS, the headline pitch from day one.</div>
+      </div>
+      <div class="fact fact-blue">
+        <div class="fact-num">400ms</div>
+        <div class="fact-text">Average block time, among the fastest of any L1.</div>
+      </div>
+      <div class="fact fact-pink">
+        <div class="fact-num">$0.00025</div>
+        <div class="fact-text">Typical transaction fee, fractions of a cent.</div>
+      </div>
+      <div class="fact fact-mint">
+        <div class="fact-num">PoH</div>
+        <div class="fact-text">Proof of History, Solana's signature timestamping trick.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="timeline">
+    <h2 class="section-title">THE STORY SO FAR</h2>
+    <div class="timeline-list" id="timelineList"></div>
+  </section>
+
+  <section class="how">
+    <h2 class="section-title">HOW IT WORKS</h2>
+    <div class="how-grid">
+      <article class="how-card">
+        <h3>Proof of History</h3>
+        <p>A verifiable delay function creates a cryptographic clock. Validators agree on time before they agree on order, which lets the network skip a lot of consensus chatter.</p>
+      </article>
+      <article class="how-card">
+        <h3>Tower BFT</h3>
+        <p>A PBFT-style consensus that uses PoH as its source of truth. Votes are timestamped and replayed, so finality is fast and cheap.</p>
+      </article>
+      <article class="how-card">
+        <h3>Turbine</h3>
+        <p>Block propagation borrowed from BitTorrent. Leaders shred blocks into small packets and gossip them through tiered neighborhoods of validators.</p>
+      </article>
+      <article class="how-card">
+        <h3>Sealevel</h3>
+        <p>Parallel smart-contract runtime. Transactions that don't touch the same state run at the same time across many cores, which is why throughput scales with hardware.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <p>Built as a static page. Live price via CoinGecko's free API, no key, no backend.</p>
+    <p class="foot-note">Not financial advice. Crypto is volatile, do your own research.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
